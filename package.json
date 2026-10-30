@@ -1,0 +1,13 @@
+{
+  "name": "com.itkamianets.3d-unity-ai",
+  "version": "0.2.0",
+  "displayName": "Unity AI",
+  "description": "Generic bots for games: noticing targets, chasing them over a NavMesh, stopping at attack range, asking the game to attack, giving up when the target is lost, and patrolling in between. The behaviour tuning is the game's.",
+  "unity": "6000.6",
+  "dependencies": {
+    "com.unity.modules.ai": "1.0.0",
+    "com.unity.modules.physics": "1.0.0"
+  },
+  "keywords": ["ai", "bot", "navmesh", "engine"],
+  "author": { "name": "IT Kamianets" }
+}
