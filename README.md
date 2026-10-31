@@ -18,7 +18,7 @@ The game bakes the NavMesh (with `com.unity.ai.navigation`), chooses the numbers
 
 ### Status
 
-v0.2: `AiAgent`, `AiTarget`, `AiState`; ranged attackers (`AttackNeedsSight`, `MinDistance`, `Retreat`). Used by Temnorid Dungeons, Conquest and Arena.
+v0.2: `AiAgent`, `AiTarget`, `AiState`; ranged attackers (`AttackNeedsSight`, `MinDistance`, `Retreat`). Used by Temnorid Arena, Conquest and Dungeons.
 
 ### Roadmap
 
