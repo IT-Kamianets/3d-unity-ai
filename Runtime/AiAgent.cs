@@ -71,6 +71,7 @@ namespace ITKamianets.Engine.AI
 		float _lostFor;
 		float _nextAttack;
 		float _waitUntil;
+		bool _waiting;
 		int _patrolIndex;
 
 		void Awake()
@@ -125,7 +126,7 @@ namespace ITKamianets.Engine.AI
 			if (Target != null)
 			{
 				var toTarget = Flat(Target.position - transform.position);
-				if (toTarget.magnitude > LoseRadius || !IsAlive(Target))
+				if (toTarget.magnitude > LoseRadius)
 				{
 					_lostFor += TickInterval;
 					if (_lostFor >= LoseSeconds)
@@ -142,7 +143,8 @@ namespace ITKamianets.Engine.AI
 
 				var distance = toTarget.magnitude;
 				var inRange = distance <= AttackRange;
-				if (inRange && AttackNeedsSight && RequireLineOfSight && !CanSee(Target)) inRange = false;
+				// A ranged attacker needs a clear line to shoot, whether or not walls hide targets from its senses.
+				if (inRange && AttackNeedsSight && !CanSee(Target)) inRange = false;
 
 				if (inRange)
 				{
@@ -197,10 +199,22 @@ namespace ITKamianets.Engine.AI
 			if (Nav.pathPending) return;
 			if (Nav.remainingDistance <= Nav.stoppingDistance + 0.3f)
 			{
+				// Arrived: stand for Patrol Wait, then walk to the next point.
+				if (!_waiting)
+				{
+					_waiting = true;
+					_waitUntil = Time.time + PatrolWait;
+					return;
+				}
 				if (Time.time < _waitUntil) return;
-				_waitUntil = Time.time + PatrolWait;
+				_waiting = false;
 				_patrolIndex = (_patrolIndex + 1) % PatrolPoints.Length;
-				Nav.SetDestination(PatrolPoints[_patrolIndex].position);
+				var next = PatrolPoints[_patrolIndex];
+				if (next != null) Nav.SetDestination(next.position);
+			}
+			else
+			{
+				_waiting = false;
 			}
 		}
 
@@ -248,7 +262,8 @@ namespace ITKamianets.Engine.AI
 			return hit.transform.IsChildOf(target.transform) || hit.transform == target.transform;
 		}
 
-		bool StillValid(Transform target) => target != null && target.gameObject.activeInHierarchy;
+		// A target that died is dropped at once: no more attacks on a corpse while the lose timer runs.
+		bool StillValid(Transform target) => target != null && target.gameObject.activeInHierarchy && IsAlive(target);
 
 		static bool IsAlive(Transform target)
 		{
