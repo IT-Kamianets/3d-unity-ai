@@ -1,0 +1,16 @@
+{
+  "name": "ITKamianets.Engine.AI.Combat",
+  "rootNamespace": "ITKamianets.Engine.AI",
+  "references": ["ITKamianets.Engine.AI", "ITKamianets.Engine.Combat"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": ["ITKP_HAS_COMBAT"],
+  "versionDefines": [
+    { "name": "com.itkamianets.3d-unity-combat", "expression": "", "define": "ITKP_HAS_COMBAT" }
+  ],
+  "noEngineReferences": false
+}

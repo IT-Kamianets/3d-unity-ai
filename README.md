@@ -16,6 +16,10 @@ Generic bots for Unity games on the IT Kamianets 3D Engine: noticing, chasing, a
 
 The game bakes the NavMesh (with `com.unity.ai.navigation`), chooses the numbers (how far a bot sees, how hard it hits) and decides what an attack is. This package has no monster types, no health, no loot.
 
+### With combat
+
+`AiHealthLink` (in the optional `ITKamianets.Engine.AI.Combat` assembly, compiled when `3d-unity-combat` is installed) joins a `Health` to the `AiTarget` and `AiAgent` on the same object: the target is alive while the health is, teams follow the health, and the agent stops when it dies and wakes after `Restore`.
+
 ### Status
 
 v0.2: `AiAgent`, `AiTarget`, `AiState`; ranged attackers (`AttackNeedsSight`, `MinDistance`, `Retreat`). Used by Temnorid Arena, Conquest and Dungeons.
