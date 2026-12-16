@@ -2,6 +2,26 @@
 
 Generic bots for Unity games on the IT Kamianets 3D Engine: noticing, chasing, attacking, giving up, patrolling.
 
+### Install
+
+In Unity open Window > Package Manager > + > Add package from git URL and enter the URL with the version tag:
+
+```text
+https://github.com/IT-Kamianets/3d-unity-ai.git#v<version>
+```
+
+or add it to `Packages/manifest.json` of the game (pin a tag, never a branch):
+
+```json
+{
+  "dependencies": {
+    "com.itkamianets.3d-unity-ai": "https://github.com/IT-Kamianets/3d-unity-ai.git#v0.3.0"
+  }
+}
+```
+
+The versions are the tags `v0.3.0`, `v0.4.0` and so on, listed on the [releases page](https://github.com/IT-Kamianets/3d-unity-ai/releases) with their changelog. Unity needs 6000.6 or newer.
+
 ### Logic
 
 - `AiTarget` marks what bots hunt (the player, a rival, a caravan): a team number and an `Alive` flag the game keeps up to date.
