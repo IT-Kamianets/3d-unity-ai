@@ -5,7 +5,7 @@ attack range, asking the game to attack, giving up when the target is lost, and 
 behaviour numbers and what an attack does belong to the game: there are no monster types, health or loot here.
 Namespace `ITKamianets.Engine.AI`, assembly `ITKamianets.Engine.AI` (Runtime, no references) and the optional
 `ITKamianets.Engine.AI.Combat`. Needs `com.unity.modules.ai` and `com.unity.modules.physics`; the game bakes the
-NavMesh (`com.unity.ai.navigation`). Unity 6000.6. Version in `package.json`.
+NavMesh (`com.unity.ai.navigation`). Unity 6000.7. Version in `package.json`.
 
 ## Public API by file
 
@@ -44,7 +44,7 @@ NavMesh (`com.unity.ai.navigation`). Unity 6000.6. Version in `package.json`.
 
 CI does not run Unity (no license): C# is not compiled. This package has no `Tests/` folder yet (the roadmap lists
 tests that bake a small NavMesh). CI checks the changeset, `package.json`, the `.meta` pairs and the release step.
-Compile and try the bots in Unity 6000.6 before opening a pull request and say so in it.
+Compile and try the bots in Unity 6000.7 before opening a pull request and say so in it.
 
 ## Releasing
 
